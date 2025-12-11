@@ -1,0 +1,146 @@
+/* <style> */
+
+/* ================================================= */
+/* 共通設定 */
+/* ================================================= */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: #a0d8ef; /* 明るい背景色を維持 */
+    font-family: sans-serif;
+    margin: 0;
+    overflow: hidden;
+}
+
+#svg-container {
+    margin-bottom: 20px;
+}
+
+/* ================================================= */
+/* 目のアニメーション（キョロキョロ） */
+/* ================================================= */
+
+.iris { 
+    transform-box: fill-box;
+    transform-origin: center; 
+    
+    animation-name: look;
+    animation-duration: 2s; 
+    animation-iteration-count: infinite;
+    animation-direction: alternate; 
+    
+    transform: translateX(0); 
+}
+
+/* @keyframes look: 横に動かしてキョロキョロを表現 */
+@keyframes look {
+    0% {
+        transform: translateX(0px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    100% {
+        transform: translateX(-5px);
+    }
+}
+
+/* @keyframes rainbow-cycle は使用しませんが、定義は維持します */
+@keyframes rainbow-cycle {
+    0%   { background-color: red; }
+    16%  { background-color: orange; }
+    33%  { background-color: yellow; }
+    50%  { background-color: green; }
+    66%  { background-color: blue; }
+    83%  { background-color: indigo; }
+    100% { background-color: violet; }
+}
+
+/* ================================================= */
+/* 🌈 流れる虹色アニメーション定義 ( shine ) */
+/* ================================================= */
+
+/* ================================================= */
+/* 🌈 流れる虹色アニメーション定義 ( shine & flow-gradient ) */
+/* ================================================= */
+
+/* HTML要素の背景を流すキーフレーム ( .rainbow-box 用) */
+@keyframes shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* SVGグラデーションを流すキーフレーム ( <linearGradient> 用) */
+@keyframes flow-gradient {
+  0% { transform: translate(-50%, 0); }
+  100% { transform: translate(50%, 0); }
+}
+
+/* SVGの<linearGradient>要素に適用されるクラス */
+.flow-rainbow {
+    animation: flow-gradient 8s linear infinite alternate; /* alternateで往復させて途切れを防ぐ */
+    transform-box: fill-box; 
+    transform-origin: center;
+}
+
+/* ★ .rainbow-box の定義を修正・統合しました */
+.rainbow-box {
+    /* サイズ設定 */
+    width: 300px; 
+    height: 150px;
+    border-radius: 15px;
+    
+    /* 1. 虹色のグラデーションを設定 (90度=横方向) */
+    background: linear-gradient(
+        90deg, 
+        #ff0000, /* Red */
+        #ff7f00, /* Orange */
+        #ffff00, /* Yellow */
+        #00ff00, /* Green */
+        #0000ff, /* Blue */
+        #4b0082, /* Indigo */
+        #9400d3, /* Violet */
+        #ff0000 /* ループのために赤を再度追加 */
+    );
+    
+    /* 2. グラデーションのサイズを要素の2倍に広げる */
+    background-size: 200% 100%;
+    
+    /* 3. アニメーションを適用: 8秒で無限に流れる */
+    animation: shine 8s linear infinite; 
+    
+    /* 見栄えのための影 */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); 
+}
+/* SVGの<linearGradient>要素に適用されるクラス */
+.flow-rainbow {
+    /* グラデーション要素自体を動かすアニメーションを適用 */
+    animation: flow-gradient 8s linear infinite alternate; 
+    transform-box: fill-box; 
+    transform-origin: center;
+}
+
+/* SVGグラデーションを流すキーフレーム ( <linearGradient> 用) */
+@keyframes flow-gradient {
+  0% { transform: translate(-50%, 0); }
+  100% { transform: translate(50%, 0); }
+}
+/* ================================================= */
+/* その他のスタイル */
+/* ================================================= */
+.svg-title {
+    font-size: 24px;
+    color: #0a74da;
+    margin-bottom: 10px;
+}
+
+/* ================================================= */
+/* その他のスタイル */
+/* ================================================= */
+h1 { margin:0; font-size:24px; color:#0a74da; }
+p { font-size:16px; color:#333; text-align:center; max-width:300px; }
+
+/* </style> */
